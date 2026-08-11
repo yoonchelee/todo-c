@@ -42,7 +42,16 @@ int main(void)
             taskCount++;
             printf("Task added.\n\n");
         } else if (menuChoice == 2) {
-            printf("Show tasks is not implemented yet.\n\n");
+            if (taskCount == 0) {
+                printf("No tasks.\n\n");
+            } else {
+                int i;
+
+                for (i = 0; i < taskCount; i++) {
+                    printf("%d. %s\n", i + 1, tasks[i]);
+                }
+                printf("\n");
+            }
         } else if (menuChoice == 3) {
             break;
         } else {
