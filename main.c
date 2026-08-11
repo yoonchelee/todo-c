@@ -1,10 +1,54 @@
 #include <stdio.h>
+#include <string.h>
+
+#define MAX_TASKS 100
+#define MAX_TASK_LENGTH 100
 
 int main(void)
 {
-    printf("1. Add task\n");
-    printf("2. Show tasks\n");
-    printf("3. Exit\n");
+    char tasks[MAX_TASKS][MAX_TASK_LENGTH];
+    int taskCount = 0;
+    int menuChoice;
+
+    while (1) {
+        printf("1. Add task\n");
+        printf("2. Show tasks\n");
+        printf("3. Exit\n");
+        printf("Choose a menu: ");
+
+        if (scanf("%d", &menuChoice) != 1) {
+            printf("Please enter a number.\n");
+
+            while (getchar() != '\n') {
+                /* Remove invalid input. */
+            }
+            continue;
+        }
+
+        while (getchar() != '\n') {
+            /* Remove the newline left by scanf. */
+        }
+
+        if (menuChoice == 1) {
+            if (taskCount >= MAX_TASKS) {
+                printf("You can store up to %d tasks.\n\n", MAX_TASKS);
+                continue;
+            }
+
+            printf("Enter a task: ");
+            fgets(tasks[taskCount], MAX_TASK_LENGTH, stdin);
+            tasks[taskCount][strcspn(tasks[taskCount], "\n")] = '\0';
+
+            taskCount++;
+            printf("Task added.\n\n");
+        } else if (menuChoice == 2) {
+            printf("Show tasks is not implemented yet.\n\n");
+        } else if (menuChoice == 3) {
+            break;
+        } else {
+            printf("Please choose 1, 2, or 3.\n\n");
+        }
+    }
 
     return 0;
 }
