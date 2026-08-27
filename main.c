@@ -4,6 +4,69 @@
 #define MAX_TASKS 100
 #define MAX_TASK_LENGTH 100
 
+void addTask(char tasks[][MAX_TASK_LENGTH], int *taskCount)
+{
+    if (*taskCount >= MAX_TASKS) {
+        printf("You can store up to %d tasks.\n\n", MAX_TASKS);
+        return;
+    }
+
+    printf("Enter a task: ");
+    fgets(tasks[*taskCount], MAX_TASK_LENGTH, stdin);
+    tasks[*taskCount][strcspn(tasks[*taskCount], "\n")] = '\0';
+
+    (*taskCount)++;
+    printf("Task added.\n\n");
+}
+
+void showTasks(char tasks[][MAX_TASK_LENGTH], int taskCount)
+{
+    int i;
+
+    if (taskCount == 0) {
+        printf("No tasks.\n\n");
+        return;
+    }
+
+    for (i = 0; i < taskCount; i++) {
+        printf("%d. %s\n", i + 1, tasks[i]);
+    }
+    printf("\n");
+}
+
+void deleteTask(char tasks[][MAX_TASK_LENGTH], int *taskCount)
+{
+    int taskNumber;
+    int i;
+
+    printf("Enter the task number to delete: ");
+
+    if (scanf("%d", &taskNumber) != 1) {
+        printf("Invalid task number.\n\n");
+
+        while (getchar() != '\n') {
+            /* Remove invalid input. */
+        }
+        return;
+    }
+
+    while (getchar() != '\n') {
+        /* Remove the newline left by scanf. */
+    }
+
+    if (taskNumber < 1 || taskNumber > *taskCount) {
+        printf("Invalid task number.\n\n");
+        return;
+    }
+
+    for (i = taskNumber - 1; i < *taskCount - 1; i++) {
+        strcpy(tasks[i], tasks[i + 1]);
+    }
+
+    (*taskCount)--;
+    printf("Task deleted.\n\n");
+}
+
 int main(void)
 {
     char tasks[MAX_TASKS][MAX_TASK_LENGTH];
@@ -31,58 +94,11 @@ int main(void)
         }
 
         if (menuChoice == 1) {
-            if (taskCount >= MAX_TASKS) {
-                printf("You can store up to %d tasks.\n\n", MAX_TASKS);
-                continue;
-            }
-
-            printf("Enter a task: ");
-            fgets(tasks[taskCount], MAX_TASK_LENGTH, stdin);
-            tasks[taskCount][strcspn(tasks[taskCount], "\n")] = '\0';
-
-            taskCount++;
-            printf("Task added.\n\n");
+            addTask(tasks, &taskCount);
         } else if (menuChoice == 2) {
-            if (taskCount == 0) {
-                printf("No tasks.\n\n");
-            } else {
-                int i;
-
-                for (i = 0; i < taskCount; i++) {
-                    printf("%d. %s\n", i + 1, tasks[i]);
-                }
-                printf("\n");
-            }
+            showTasks(tasks, taskCount);
         } else if (menuChoice == 3) {
-            int taskNumber;
-            int i;
-
-            printf("Enter the task number to delete: ");
-
-            if (scanf("%d", &taskNumber) != 1) {
-                printf("Invalid task number.\n\n");
-
-                while (getchar() != '\n') {
-                    /* Remove invalid input. */
-                }
-                continue;
-            }
-
-            while (getchar() != '\n') {
-                /* Remove the newline left by scanf. */
-            }
-
-            if (taskNumber < 1 || taskNumber > taskCount) {
-                printf("Invalid task number.\n\n");
-                continue;
-            }
-
-            for (i = taskNumber - 1; i < taskCount - 1; i++) {
-                strcpy(tasks[i], tasks[i + 1]);
-            }
-
-            taskCount--;
-            printf("Task deleted.\n\n");
+            deleteTask(tasks, &taskCount);
         } else if (menuChoice == 4) {
             break;
         } else {
